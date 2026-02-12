@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Menu, X } from "lucide-react";
 import DarkModeToggle from "./DarkModeToggle";
 
 const links = [
@@ -16,7 +17,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="w-full border-b bg-background">
+    <nav className="fixed top-0 left-0 right-0 z-50 w-full border-b bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5">
         {/* Logo */}
         <div className="text-xl font-bold">Saron Tadesse</div>
@@ -45,11 +46,10 @@ export default function Navbar() {
         {/* Hamburger Button */}
         <button
           onClick={() => setOpen(!open)}
-          className="flex flex-col gap-1 md:hidden focus:outline-none"
+          className="md:hidden focus:outline-none"
+          aria-label="Toggle menu"
         >
-          <span className="h-0.5 w-6 bg-foreground transition-all"></span>
-          <span className="h-0.5 w-6 bg-foreground transition-all"></span>
-          <span className="h-0.5 w-6 bg-foreground transition-all"></span>
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 

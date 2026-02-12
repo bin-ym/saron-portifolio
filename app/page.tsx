@@ -1,144 +1,191 @@
 import Image from "next/image";
-import SectionTitle from "@/components/SectionTitle";
-import TimelineItem, { TimelineItemType } from "@/components/TimelineItem";
-import SkillBadge from "@/components/SkillBadge";
-import ExperienceTimeline from "@/components/ExperienceTimeline";
+import Link from "next/link";
+import LuxurySection from "@/components/LuxurySection";
+import Reveal from "@/components/Reveal";
 import DownloadCVButton from "@/components/DownloadCVButton";
 
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
-import { certificates } from "@/data/certificates";
 import { skills } from "@/data/skills";
+import { certificates } from "@/data/certificates";
 import { voluntary } from "@/data/voluntary";
 
 export default function HomePage() {
   return (
-    <div className="space-y-20 container mx-auto px-4 py-16">
-      {/* Hero */}
-      <section className="grid grid-cols-1 gap-10 md:grid-cols-2 items-center">
-        <div>
-          <h1 className="text-4xl font-bold">Saron Tadesse</h1>
-          <p className="mt-2 text-muted-foreground">
-            Marketing Manager | Marketing & Communications Professional
-          </p>
-          <p className="mt-6 max-w-xl">
-            Results-driven Project Manager and Marketing professional with over
-            4 years of experience across multimedia production, event
-            management, public relations, account management, and digital
-            marketing. Holds a Master’s degree in Business Leadership and a
-            Bachelor’s degree in Marketing Management. Proven ability to lead
-            cross-functional teams, manage client relationships, control
-            budgets, and deliver creative and digital projects on time and
-            within scope. Strong background in social media management, campaign
-            execution, and stakeholder communication, with a passion for
-            building impactful brands and delivering measurable results. In
-            Addition to my experience I have took several Training programs And
-            I have volunteered in well known organizations
-          </p>
-          <div className="mt-8">
-            <DownloadCVButton />
-          </div>
-        </div>
-        <div className="flex justify-center">
-          <Image
-            src="/Saron.jpg"
-            alt="Saron profile picture"
-            width={320}
-            height={320}
-            className="rounded-xl shadow-lg"
-          />
-        </div>
-      </section>
+    <div className="container mx-auto px-6">
+      {/* ================= HERO ================= */}
+      <section className="relative py-10">
+        {/* Background Gradient Blob */}
+        <div className="absolute top-0 left-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-primary/20 blur-[100px]" />
 
-      {/* Education */}
-      <section>
-        <SectionTitle title="Education" />
-        <div className="space-y-4">
-          {education.map((item) => (
-            <TimelineItem
-              key={item.title}
-              item={item as TimelineItemType} // explicitly type
-            />
-          ))}
-        </div>
-      </section>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+          <Reveal>
+            <div>
+              <h1 className="mt-2 mb-4 text-5xl md:text-6xl font-bold leading-[1.1]">
+                Saron Tadesse
+              </h1>
+              <span className="inline-flex items-center rounded-full bg-primary/10 px-6 py-1.5 text-sm text-primary">
+                Marketing Manager | Marketing & Communications Professional
+              </span>
 
-      {/* Skills */}
-      <section>
-        <SectionTitle title="Skills" />
-        <div className="flex flex-wrap gap-3">
-          {skills.map((skill) => (
-            <SkillBadge key={skill} skill={skill} />
-          ))}
-        </div>
-      </section>
+              <p className="mt-6 max-w-xl text-muted-foreground text-lg">
+                Results-driven Project Manager and Marketing professional with
+                over 4 years of experience across multimedia production, event
+                management, public relations, account management, and digital
+                marketing. Holds a Master’s degree in Business Leadership and a
+                Bachelor’s degree in Marketing Management. Proven ability to
+                lead cross-functional teams, manage client relationships,
+                control budgets, and deliver creative and digital projects on
+                time and within scope. Strong background in social media
+                management, campaign execution, and stakeholder communication,
+                with a passion for building impactful brands and delivering
+                measurable results. In Addition to my experience, I have took
+                several Training programs And I have volunteered in well-known
+                organizations.
+              </p>
 
-      {/* Experience */}
-      <section>
-        <SectionTitle title="Experience" />
-        <div className="space-y-4">
-          {experience.slice(0, 3).map((item) => (
-            <TimelineItem
-              key={item.role + item.company}
-              item={item as TimelineItemType} // cast to TimelineItemType
-            />
-          ))}
-        </div>
-
-        {/* More Button */}
-        <div className="mt-4 text-center">
-          <a
-            href="/experience"
-            className="inline-block rounded-lg bg-primary px-6 py-2 text-white hover:opacity-90 transition"
-          >
-            See More Experience
-          </a>
-        </div>
-      </section>
-      {/* Certificates */}
-      <section>
-        <SectionTitle title="Certificates" />
-        <div className="grid gap-4 sm:grid-cols-2">
-          {certificates.map((item) => (
-            <div
-              key={item.name}
-              className="rounded-lg border border-primary/30 p-4 hover:shadow-md transition"
-            >
-              <div className="text-base font-semibold">{item.name}</div>
-              <div className="text-sm text-muted-foreground">{item.issuer}</div>
-              <div className="text-sm text-muted-foreground">{item.date}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Voluntary */}
-      <section>
-        <SectionTitle title="Voluntary Work" />
-        <div className="space-y-4">
-          {voluntary.map((item) => (
-            <div
-              key={item.organization}
-              className="border-l-2 border-primary pl-4"
-            >
-              {/* Organization */}
-              <div className="text-base font-semibold">{item.organization}</div>
-              {/* Name / Role */}
-              <div className="text-sm text-muted-foreground mt-1">
-                {item.name}
+              {/* Metrics */}
+              <div className="mt-12 grid grid-cols-3 gap-8 text-sm">
+                {[
+                  ["4+", "Years Experience"],
+                  ["20+", "Major Campaigns"],
+                  ["10+", "Enterprise Clients"],
+                ].map(([value, label]) => (
+                  <div key={label}>
+                    <div className="text-2xl font-bold text-primary">
+                      {value}
+                    </div>
+                    <div className="text-muted-foreground">{label}</div>
+                  </div>
+                ))}
               </div>
-              {/* Optional Details */}
-              {item.details && (
-                <ul className="list-disc pl-5 mt-1 text-sm text-foreground">
-                  {item.details.map((d, i) => (
-                    <li key={i}>{d}</li>
+
+              <div className="mt-12">
+                <DownloadCVButton />
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.2}>
+            <div className="relative flex justify-center">
+              <div className="absolute inset-0 rounded-[2.5rem] bg-primary/10 blur-3xl" />
+              <Image
+                src="/saron.jpg"
+                alt="Saron Tadesse"
+                width={400}
+                height={400}
+                priority
+                className="relative rounded-[2.5rem] shadow-2xl"
+              />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ================= EDUCATION ================= */}
+      <LuxurySection title="Education">
+        <div className="grid gap-8 md:grid-cols-2">
+          {education.map((e) => (
+            <Reveal key={e.title}>
+              <div className="group rounded-2xl border border-primary/20 p-7 transition hover:-translate-y-1 hover:shadow-xl">
+                <div className="text-lg font-semibold">{e.title}</div>
+                <div className="mt-1 text-sm text-muted-foreground">
+                  {e.institution}
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  {e.duration}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </LuxurySection>
+
+      {/* ================= EXPERIENCE PREVIEW ================= */}
+      <LuxurySection
+        title="Experience"
+        subtitle="Selected leadership and management roles"
+      >
+        <div className="grid gap-8 md:grid-cols-2">
+          {experience.slice(0, 3).map((e) => (
+            <Reveal key={e.role + e.company}>
+              <div className="group rounded-2xl border border-primary/20 p-7 transition hover:-translate-y-1 hover:shadow-xl">
+                <div className="text-lg font-semibold">{e.role}</div>
+                <div className="mt-1 text-sm text-muted-foreground">
+                  {e.company} • {e.duration}
+                </div>
+
+                <ul className="mt-4 space-y-1 text-sm">
+                  {e.details.slice(0, 2).map((d, i) => (
+                    <li key={i} className="flex gap-2">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary" />
+                      <span>{d}</span>
+                    </li>
                   ))}
                 </ul>
-              )}
-            </div>
+              </div>
+            </Reveal>
           ))}
         </div>
-      </section>
+
+        <div className="mt-14 text-center">
+          <Link
+            href="/experience"
+            className="inline-flex items-center rounded-xl bg-primary px-10 py-3 text-primary-foreground transition hover:opacity-90"
+          >
+            View Full Experience
+          </Link>
+        </div>
+      </LuxurySection>
+
+      {/* ================= SKILLS ================= */}
+      <LuxurySection title="Core Expertise">
+        <Reveal>
+          <div className="flex flex-wrap gap-3">
+            {skills.map((s) => (
+              <span
+                key={s}
+                className="rounded-full border border-primary/30 px-5 py-2 text-sm transition hover:bg-primary/10"
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+        </Reveal>
+      </LuxurySection>
+
+      {/* ================= CERTIFICATIONS ================= */}
+      <LuxurySection title="Certifications">
+        <div className="grid gap-8 sm:grid-cols-2">
+          {certificates.map((c) => (
+            <Reveal key={c.name}>
+              <div className="rounded-2xl border border-primary/20 p-7 transition hover:-translate-y-1 hover:shadow-xl">
+                <div className="font-semibold">{c.name}</div>
+                <div className="mt-1 text-sm text-muted-foreground">
+                  {c.issuer}
+                </div>
+                <div className="text-sm text-muted-foreground">{c.date}</div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </LuxurySection>
+
+      {/* ================= VOLUNTARY ================= */}
+      <LuxurySection title="Leadership & Volunteering">
+        <div className="grid gap-8 md:grid-cols-2">
+          {voluntary.map((v) => (
+            <Reveal key={v.organization}>
+              <div className="rounded-2xl border border-primary/20 p-7 transition hover:-translate-y-1 hover:shadow-xl">
+                <div className="font-semibold">{v.organization}</div>
+                <div className="mt-1 text-sm text-muted-foreground">
+                  {v.name}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </LuxurySection>
     </div>
   );
 }

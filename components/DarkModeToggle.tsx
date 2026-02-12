@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 
 export default function DarkModeToggle() {
   const [dark, setDark] = useState<boolean | null>(() => {
@@ -30,9 +31,10 @@ export default function DarkModeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="rounded-lg border px-3 py-2 text-sm transition hover:bg-muted"
+      className="items-center justify-center rounded-full p-2 transition hover:bg-muted focus:outline-none"
+      aria-label="Toggle theme"
     >
-      {dark ? "🌙 Dark" : "☀️ Light"}
+      {dark ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
     </button>
   );
 }
